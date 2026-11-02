@@ -93,14 +93,30 @@ fn test_the_barrier_answers_a_code() [io]
     test.assert(rc == 0 or ptr.read_str(libhip.hip_get_error_name(rc)) != "")
 
 // Peeking leaves the error where it is.  Getting it clears it.
+//
+// On a machine with a device the exact contract holds: peek is stable,
+// get answers what peek reported, and the next peek reads 0.  On a
+// machine with the runtime and no device (probed on libamdhip64 5.7
+// with only an NVIDIA card), every call runs the runtime
+// initialisation again and it fails again, so each call re-raises
+// hipErrorNoDevice (100) and the saved error never reads as cleared.
+// The weaker facts below hold there: peek is stable, get answers what
+// peek reported, and the code names itself `hipErrorNoDevice`.
 @test
 fn test_peeking_leaves_the_error_and_getting_clears_it() [io]
     test.case("hip_peek_at_last_error then hip_get_last_error")
+    let slot = ptr.alloc_word()
+    let rc = libhip.hip_get_device_count(slot)
+    let has_device = rc == 0 and ptr.read_word(slot) > 0
+    ptr.free(slot)
     let peeked = libhip.hip_peek_at_last_error()
     test.assert(libhip.hip_peek_at_last_error() == peeked)
     let got = libhip.hip_get_last_error()
     test.assert(got == peeked)
-    test.assert(libhip.hip_peek_at_last_error() == 0)
+    if has_device
+        test.assert(libhip.hip_peek_at_last_error() == 0)
+    else
+        test.assert(ptr.read_str(libhip.hip_get_error_name(got)) == "hipErrorNoDevice")
 
 // Error code 0 is success.  The runtime names it `hipSuccess`.
 @test
