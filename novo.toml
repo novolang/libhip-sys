@@ -1,6 +1,6 @@
 [package]
 name        = "libhip-sys"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "Bindings over the HIP runtime library: the device count, the current device, device memory, the four copy directions, the synchronisation barrier and the error codes."
 license     = "Apache-2.0"
 
@@ -24,7 +24,7 @@ wraps       = "libamdhip64"
 tags        = ["ffi", "hip", "rocm", "gpu", "amd", "bindings"]
 repository  = "https://github.com/novolang/libhip-sys"
 maintainers = ["novo-lang"]
-novo        = ">= 0.8.9"
+novo        = ">= 0.23.0"
 
 [docs.pages]
 "README.md" = "The HIP runtime entry points a novo-lang program needs to move data to a GPU"
