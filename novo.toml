@@ -1,6 +1,6 @@
 [package]
 name        = "libhip-sys"
-version     = "0.1.2"
+version     = "0.1.3"
 description = "Bindings over the HIP runtime library: the device count, the current device, device memory, the four copy directions, the synchronisation barrier and the error codes."
 license     = "Apache-2.0"
 

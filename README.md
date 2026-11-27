@@ -107,11 +107,11 @@ fn main() [io, ffi]
     let dev = ptr.read_word(dev_slot)
 
     // 1 is host to device, 2 is device to host.
-    let _up = libhip.hip_memcpy(dev, host_in, 8, 1)
-    let _down = libhip.hip_memcpy(host_out, dev, 8, 2)
+    libhip.hip_memcpy(dev, host_in, 8, 1)
+    libhip.hip_memcpy(host_out, dev, 8, 2)
     println("the card gave back ${ptr.read_word(host_out)}")
 
-    let _freed = libhip.hip_free(dev)
+    libhip.hip_free(dev)
     ptr.free(dev_slot)
     ptr.free(host_in)
     ptr.free(host_out)
